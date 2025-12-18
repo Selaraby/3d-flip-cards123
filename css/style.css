@@ -1,0 +1,121 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: sans-serif;
+    height: 100vh;
+    background-image: linear-gradient(#fff,#999);
+}
+
+.center,.front-face,
+.content,.back-face{
+    position: absolute;
+}
+.center{
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 400px;
+    width: 300px;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+.front-face,.back-face{
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),url(../images/front.jpg);
+    background-position: center;
+    background-size: cover;
+    border-radius: 10px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    transition: all 0.7s cubic-bezier(0.4,0.2,0.2,1);
+    -webkit-transition: all 0.7s cubic-bezier(0.4,0.2,0.2,1);
+    -moz-transition: all 0.7s cubic-bezier(0.4,0.2,0.2,1);
+    -ms-transition: all 0.7s cubic-bezier(0.4,0.2,0.2,1);
+    -o-transition: all 0.7s cubic-bezier(0.4,0.2,0.2,1);
+}
+.content{
+    left: 0;
+    top: 50%;
+    width: 100%;
+    perspective: 100px;
+    transform: translateY(-50%) translateZ(50px) scale(0.90);
+
+}
+.front p{
+    color: #fff;
+    font-size: 34px;
+    font-weight: bold;
+    margin-bottom: 10px;
+
+
+}
+
+.front p::after{
+    content: '';
+    display: block;
+    left: 0;
+    right: 0;
+    height: 2px;
+    width: 200px;
+    background-color: #fff;
+    margin: 0 auto;
+}
+.front span,
+.back span{
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+.back-face{
+    transform: rotateY(180deg);
+    background-image: linear-gradient(#999,#111);
+    -webkit-transform: rotateY(180deg);
+    -moz-transform: rotateY(180deg);
+    -ms-transform: rotateY(180deg);
+    -o-transform: rotateY(180deg);
+}
+.back{
+    color: #fff;
+}
+.back h2{
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+.back span{
+    font-size: 20px;
+    font-weight: bold;
+}
+.icons{
+    margin: 20px 0;
+}
+.icons i{
+    color: #111;
+    font-size: 22px;
+    height: 40px;
+    width: 40px;
+    background-color: #fff;
+    border-radius: 50%;
+    line-height: 40px;
+    margin: 0 5px;
+    cursor: pointer;
+}
+
+.center:hover >.back-face{
+    transform: rotateY(0deg);
+
+}
+
+.center:hover >.front-face{
+    transform: rotateY(-180deg);
+    -webkit-transform: rotateY(-180deg);
+    -moz-transform: rotateY(-180deg);
+    -ms-transform: rotateY(-180deg);
+    -o-transform: rotateY(-180deg);
+}
